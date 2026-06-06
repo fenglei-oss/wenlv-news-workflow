@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文旅新闻热点抓取与选题工作流系统</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-nav" aria-label="主导航">
+        <div class="brand-mark" aria-label="文旅选题工作台">WT</div>
+        <nav class="nav-menu">
+          <button class="nav-item is-active" data-view="radar" title="热点雷达">
+            <span class="nav-icon" data-icon="radar"></span>
+            <span class="nav-label">热点雷达</span>
+          </button>
+          <button class="nav-item" data-view="board" title="选题看板">
+            <span class="nav-icon" data-icon="kanban"></span>
+            <span class="nav-label">选题看板</span>
+          </button>
+          <button class="nav-item" data-view="library" title="素材库">
+            <span class="nav-icon" data-icon="folder"></span>
+            <span class="nav-label">素材库</span>
+          </button>
+          <button class="nav-item" data-view="logs" title="工作流日志">
+            <span class="nav-icon" data-icon="log"></span>
+            <span class="nav-label">工作流日志</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="eyebrow">Mainstream Media Tourism Desk</p>
+            <h1>文旅新闻热点抓取与选题工作流系统</h1>
+          </div>
+          <div class="header-actions">
+            <div class="system-state">
+              <span class="pulse-dot"></span>
+              今日抓取 128 条
+            </div>
+            <button class="ghost-button" id="resetBoardBtn">重置样例</button>
+          </div>
+        </header>
+
+        <section class="insight-strip" aria-label="AI选题建议">
+          <div>
+            <strong>AI选题建议</strong>
+            <span id="aiSuggestionText">优先评估“城市级文旅出圈 + 可核验官方信源”的组合型热点。</span>
+          </div>
+          <button class="primary-button compact" id="trendBtn">
+            <span data-icon="spark"></span>
+            生成趋势预测
+          </button>
+        </section>
+
+        <section class="tri-panel" id="triPanel">
+          <section class="panel hot-panel" aria-label="热点捕获池">
+            <div class="panel-header">
+              <div>
+                <h2>热点捕获池</h2>
+                <p>景区公告、社交媒体、地方融媒、OTA平台</p>
+              </div>
+              <span class="metric-pill">实时</span>
+            </div>
+
+            <div class="filter-row" aria-label="热点筛选">
+              <select id="regionFilter" aria-label="地域筛选">
+                <option value="all">全部地域</option>
+              </select>
+              <select id="typeFilter" aria-label="事件类型筛选">
+                <option value="all">全部事件</option>
+                <option value="节庆">节庆</option>
+                <option value="投诉">投诉</option>
+                <option value="出圈">出圈</option>
+                <option value="突发">突发</option>
+              </select>
+            </div>
+
+            <div class="waterfall" id="hotPool"></div>
+          </section>
+
+          <div class="splitter" data-splitter="left" role="separator" aria-label="调整热点池宽度"></div>
+
+          <section class="panel board-panel" aria-label="选题工作流">
+            <div class="panel-header board-title">
+              <div>
+                <h2>选题工作流</h2>
+                <p>拖拽卡片推进评估、采访与采用</p>
+              </div>
+              <button class="ghost-button compact" id="clearAdoptedBtn">清理已采用</button>
+            </div>
+            <div class="kanban" id="kanbanBoard"></div>
+          </section>
+
+          <div class="splitter" data-splitter="right" role="separator" aria-label="调整详情台宽度"></div>
+
+          <aside class="panel detail-panel" aria-label="详情与操作台">
+            <div class="detail-scroll">
+              <div class="panel-header">
+                <div>
+                  <h2>详情与操作台</h2>
+                  <p id="detailSourceLine">点击热点或选题查看完整线索</p>
+                </div>
+              </div>
+
+              <article class="detail-card" id="detailContent">
+                <div class="empty-state">
+                  <span data-icon="cursor"></span>
+                  <strong>请选择一个热点</strong>
+                  <p>时间线、情感词云、相似历史选题会在这里汇总。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="action-dock">
+              <button class="primary-button" id="briefBtn">生成简报</button>
+              <button class="secondary-button" id="pushBtn">一键推采编系统</button>
+              <div class="action-output" id="actionOutput" aria-live="polite"></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
